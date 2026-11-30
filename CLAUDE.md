@@ -38,7 +38,7 @@ Everything is in `index.html`:
 
 ## Supporting Files
 
-- `sw.js` — cache-first service worker caching all static assets under cache key `beep-v1`.
+- `sw.js` — cache-first service worker caching all static assets under a versioned `beep-*` cache key. Asset paths are relative to the file; a new asset needs an entry in `ASSETS`.
 - `manifest.json` — PWA manifest; `start_url` is `/beep/` (deployed at a `/beep/` subpath).
 - `404.html` — served by GitHub Pages for unknown routes.
 - `.nojekyll` — disables Jekyll processing on GitHub Pages.
@@ -66,4 +66,4 @@ This means: Play, Download WAV, and Share all use the speed-adjusted values — 
 
 ## PWA / Service Worker Cache
 
-When modifying static assets, bump the cache version string in `sw.js` (`const CACHE = 'beep-v1'`) to force clients to pick up the new files.
+When modifying static assets, bump the version in the `CACHE` constant of `sw.js` to force clients to pick up the new files.
