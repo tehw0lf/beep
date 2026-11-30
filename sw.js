@@ -1,4 +1,4 @@
-const CACHE = 'beep-v3';
+const CACHE = 'beep-v4';
 // Relative to this file: the app is served from a subpath.
 const ASSETS = [
   './',
