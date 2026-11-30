@@ -658,7 +658,11 @@ function switchTab(name) {
 
 // ─── PRESETS ─────────────────────────────────────────────────────────────────
 function getPresets() {
-  try { return JSON.parse(localStorage.getItem('beep_presets') || '[]'); } catch { return []; }
+  try {
+    const list = JSON.parse(localStorage.getItem('beep_presets') || '[]');
+    if (!Array.isArray(list)) return [];
+    return list.filter(p => typeof p?.name === 'string' && typeof p?.cmd === 'string');
+  } catch { return []; }
 }
 
 function savePresets(list) {
@@ -710,15 +714,33 @@ function renderPresets() {
     el.innerHTML = '<span class="no-presets">No presets yet — save a beep command from the Play tab.</span>';
     return;
   }
-  el.innerHTML = list.map(p => `
-    <div class="preset-item">
-      <span class="preset-name" onclick="loadPreset(${JSON.stringify(p.cmd)})" title="${p.cmd}">${p.name}</span>
-      <span class="preset-notes">${p.notes} notes</span>
-      <button class="preset-btn load"  onclick="loadPreset(${JSON.stringify(p.cmd)})">load</button>
-      <button class="preset-btn share" onclick="shareCmd(${JSON.stringify(p.cmd)})">share</button>
-      <button class="preset-btn del"   onclick="deletePreset(${JSON.stringify(p.name)})">✕</button>
-    </div>
-  `).join('');
+  el.replaceChildren(...list.map(presetItem));
+}
+
+// Names and commands are user input (a command can arrive through a shared link):
+// they only ever become text and properties, never markup.
+function presetItem(p) {
+  const make = (tag, className, text, onClick) => {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    if (onClick) node.addEventListener('click', onClick);
+    return node;
+  };
+  const load = () => loadPreset(p.cmd);
+
+  const name = make('span', 'preset-name', p.name, load);
+  name.title = p.cmd;
+
+  const item = make('div', 'preset-item', '');
+  item.append(
+    name,
+    make('span', 'preset-notes', `${p.notes} notes`),
+    make('button', 'preset-btn load', 'load', load),
+    make('button', 'preset-btn share', 'share', () => shareCmd(p.cmd)),
+    make('button', 'preset-btn del', '✕', () => deletePreset(p.name))
+  );
+  return item;
 }
 
 // ─── SHARING ─────────────────────────────────────────────────────────────────
