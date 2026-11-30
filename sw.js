@@ -1,4 +1,4 @@
-const CACHE = 'beep-v1';
+const CACHE = 'beep-v2';
 const ASSETS = [
   '/',
   '/index.html',
