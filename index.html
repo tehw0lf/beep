@@ -317,6 +317,20 @@
 
   .no-presets { color: var(--green-dim); font-size: 12px; padding: 8px 0; }
 
+  /* === LEGAL LINKS === */
+  .legal {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin: 8px 0 -12px;
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .legal a {
+    display: inline-flex; align-items: center;
+    min-height: 32px; padding: 0 10px;
+    color: var(--green-dim); text-decoration: none;
+  }
+  .legal a:hover { color: var(--green); text-decoration: underline; }
+  .legal a:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+
   /* === SHARE TOAST === */
   .toast {
     position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
@@ -402,6 +416,11 @@
     </div>
   </div>
 </div>
+
+<footer class="legal" lang="de">
+  <a href="https://legal.tehwolf.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a>
+  <a href="https://legal.tehwolf.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+</footer>
 
 <div class="toast" id="toast"></div>
 
